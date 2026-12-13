@@ -70,8 +70,9 @@ stages.forEach(([name,,,,glyph],i)=>{
  $(".stages").append(b);
 });
 for(const [name,summary,explanation] of skills){
+ const symbol = stages[[0,1,2,2,1,3,4,0][$("#catalog").children.length]][4];
  const row=document.createElement("details");
- row.innerHTML='<summary><small>0'+($("#catalog").children.length+1)+'</small>'+name+'<span>'+summary+'</span></summary><div class="between"><p>'+explanation+'</p><div class="command"><code data-skill="'+name+'"></code><button class="copy" aria-label="Copy '+name+' command">Copy</button></div></div>';
+ row.innerHTML='<summary><small>0'+($("#catalog").children.length+1)+illustration(symbol)+'</small>'+name+'<span>'+summary+'</span></summary><div class="between"><p>'+explanation+'</p><div class="command"><code data-skill="'+name+'"></code><button class="copy" aria-label="Copy '+name+' command">Copy</button></div></div>';
  $("#catalog").append(row);
 }
 function setHost(i){
@@ -91,6 +92,10 @@ let sample=0;
 function assess(){
  const missing=[...document.querySelectorAll("#criteria input:not(:checked)")].map(el=>el.closest("label").querySelector("strong").textContent);
  const stale=$("#stale").checked;
+ const total=examples[sample][2].length;
+ $("progress").max=total;
+ $("progress").value=stale?0:total-missing.length;
+ $("#count").textContent=$("progress").value+" of "+total+" checks";
  $("#verdict").textContent=stale?"Stale":missing.length?"Blocked":"Ready for review";
  $("#verdict").classList.toggle("ok",!stale&&!missing.length);
  $("#reason").textContent=stale?"The report covers an earlier commit. Repeat the affected checks.":missing.length?"Missing evidence for "+missing.join(", ").toLowerCase()+".":"The example has all required evidence. A human still decides whether to merge.";

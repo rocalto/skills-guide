@@ -20,7 +20,7 @@
 <svg id="waves" aria-hidden="true" viewBox="0 0 1440 700" preserveAspectRatio="none"></svg>
 <div class="wrap">
 <div class="intro" data-enter>
-<div class="label"><i></i> Rocalto Skills <span>/</span> v0.5.0</div>
+<div class="label"><i></i> Rocalto Skills / v0.5.1</div>
 <h1>AI engineering at Rocalto</h1>
 <p>See how eight shared skills turn a request into a reviewed change in Claude Code, Codex and Antigravity.</p>
 <div class="buttons"><a class="primary" href="#checks">Explore checks <span aria-hidden="true">↓</span></a><a class="secondary" href="#skills">Browse skills</a></div>
@@ -32,20 +32,21 @@
 </div></div></section>
 <section id="checks" class="block"><div class="wrap">
 <div class="mono"><span class="orange">02</span> Verification lab</div>
-<h2>What blocks a change?</h2>
+<h2>Checks for each change</h2>
 <p class="lead">Choose a sample diff. Inspect the checks it needs, then change the evidence to see what still blocks review.</p>
 <div class="lab">
 <div class="cases"><h3>Sample changes</h3><div id="examples" role="group" aria-label="Sample changes"></div></div>
 <div class="report"><div class="between"><h3 id="caseTitle"></h3><output id="verdict" aria-live="polite"></output></div><div id="paths"></div>
+<div class="progress"><progress value="0" max="4" aria-label="Example evidence supplied"></progress><span id="count"></span></div>
 <div id="criteria"></div>
 <div class="between"><label class="toggle"><input type="checkbox" id="stale"> The commit changed after testing</label><button id="reset">Reset example</button></div>
 <p id="reason" aria-live="polite"></p></div>
 </div>
-<p class="note">This simulation uses example evidence. The local checker reads Git and validates a report. It cannot prove a test ran or grant approval.</p>
+<p class="note">This simulation uses example evidence. Swarm checks the report against the pull request base and head before it marks a draft ready. It cannot prove a test ran or grant approval.</p>
 </div></section>
 <section id="skills" class="block"><div class="wrap">
 <div class="mono"><span class="orange">03</span> Skill library</div>
-<div class="between"><h2>Eight skills, one source</h2><label>Agent <select id="libraryHost" aria-label="Skill commands for agent"><option>Claude Code</option><option>Codex</option><option>Antigravity</option></select></label></div>
+<div class="between"><h2>The eight Rocalto skills</h2><label>Agent <select id="libraryHost" aria-label="Skill commands for agent"><option>Claude Code</option><option>Codex</option><option>Antigravity</option></select></label></div>
 <p class="lead">Select a skill to see its inputs, expected result and command. The agent selection applies to the whole guide.</p>
 <div id="catalog"></div></div></section>
 <section id="setup" class="block"><div class="wrap">
