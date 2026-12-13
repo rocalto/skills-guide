@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector);
-const hosts = ["/rocalto-skills:", "$rocalto-skills:", "/"];
+const hosts = ["/rocalto:", "$rocalto:", "/"];
 const stages = [
  ["Scope","Define the outcome","Agree on acceptance criteria and exclusions. Split large requests into tickets with explicit dependencies.","to-tickets",'<path d="M-13 -14h26v30h-26zM-6 -18h12v8H-6zM-7 -3h14M-7 3h14M-7 9h7"/>'],
  ["Design","Choose a boundary","Identify what callers need. Document one failure case and decide which behavior must stay compatible.","codebase-design",'<path d="M0 -18l17 10L0 2l-17 -10zM-17 0L0 10 17 0M-17 8L0 18 17 8"/>'],
@@ -44,11 +44,12 @@ const examples = [
   ["Documentation","Every local reference resolves.",true],
   ["Acceptance criterion","The example works without personal settings.",false]]]
 ];
-const wave = $("#waves");
+let waves = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" preserveAspectRatio="none">';
 for(let j=0;j<2;j++){
  const lines = Array.from({length:48},(_,i)=>'<path d="M-10 '+(124+i*6)+' C210 '+(110+i*9)+' 240 '+(560-i*3)+' 465 '+(507+i*4)+' S780 580 880 610" opacity="'+(.19+Math.cos(i*.19)*.09)+'"/>').join("");
- wave.insertAdjacentHTML("beforeend",'<g fill="none" stroke="#df8828" stroke-width=".82" transform="'+(j?"translate(1440 20) scale(-1 1)":"")+'">'+lines+'</g>');
+ waves += '<g fill="none" stroke="#df8828" stroke-width=".82" transform="'+(j?"translate(1440 20) scale(-1 1)":"")+'">'+lines+'</g>';
 }
+$(".hero").style.setProperty("--waves", 'url("data:image/svg+xml,' + encodeURIComponent(waves + '</svg>') + '")');
 function illustration(glyph){
  return '<svg viewBox="0 0 104 92" aria-hidden="true" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 56L52 82 99 56v7L52 89 5 63Z" fill="#181a1d" opacity=".42"/><path d="M5 48L52 74 99 48v7L52 81 5 55Z" fill="#181a1d" opacity=".7"/><path d="M5 40L52 66 99 40v7L52 73 5 47Z" fill="#232428"/><path d="M5 40L52 14 99 40 52 66Z" fill="#1c1e20"/><path d="M5 40L52 14 99 40 52 66Z" fill="currentColor" fill-opacity=".13"/><path d="M52 66v7M52 75v5M52 83v5"/><g transform="translate(52 37) scale(1 .94)" stroke-width="2.6">'+glyph+'</g></svg>';
 }
@@ -72,7 +73,7 @@ stages.forEach(([name,,,,glyph],i)=>{
 for(const [name,summary,explanation] of skills){
  const symbol = stages[[0,1,2,2,1,3,4,0][$("#catalog").children.length]][4];
  const row=document.createElement("details");
- row.innerHTML='<summary><small>0'+($("#catalog").children.length+1)+illustration(symbol)+'</small>'+name+'<span>'+summary+'</span></summary><div class="between"><p>'+explanation+'</p><div class="command"><code data-skill="'+name+'"></code><button class="copy" aria-label="Copy '+name+' command">Copy</button></div></div>';
+ row.innerHTML='<summary><small><span class="number">0'+($("#catalog").children.length+1)+'</span>'+illustration(symbol)+'</small>'+name+'<span>'+summary+'</span></summary><div class="between"><p>'+explanation+'</p><div class="command"><code data-skill="'+name+'"></code><button class="copy" aria-label="Copy '+name+' command">Copy</button></div></div>';
  $("#catalog").append(row);
 }
 function setHost(i){
@@ -95,6 +96,7 @@ function assess(){
  const total=examples[sample][2].length;
  $("progress").max=total;
  $("progress").value=stale?0:total-missing.length;
+ $("#ring").style.strokeDasharray=(100*$("progress").value/total)+" 100";
  $("#count").textContent=$("progress").value+" of "+total+" checks";
  $("#verdict").textContent=stale?"Stale":missing.length?"Blocked":"Ready for review";
  $("#verdict").classList.toggle("ok",!stale&&!missing.length);
