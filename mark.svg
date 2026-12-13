@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Rocalto Skills</title>
+  <rect width="128" height="128" rx="29" fill="#0d1014"/>
+  <path fill="none" stroke="#dc8425" stroke-width="8" stroke-linejoin="round" d="m18 80 46 27 46-27"/>
+  <path fill="none" stroke="#ffb647" stroke-width="8" stroke-linejoin="round" d="m18 63 46 27 46-27"/>
+  <path fill="#ffb647" d="M64 16 115 46 64 76 13 46Z"/>
+  <path fill="#0d1014" fill-rule="evenodd" transform="translate(39 23) scale(.76)" d="M12 10h26l12 12v8L39 41l14 13H38L24 40h-1v14H12V10Zm11 11v9h11l5-5-4-4H23Z"/>
+</svg>
